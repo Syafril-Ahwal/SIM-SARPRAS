@@ -84,7 +84,12 @@ if (fs.existsSync(frontendDistPath)) {
 app.use(errorHandler);
 
 // Start Server
-app.listen(PORT, async () => {
-  console.log(`🚀 Sarpras API Server running on http://localhost:${PORT}`);
-  await testConnection();
-});
+// Start Server (hanya di lokal, di Vercel app diekspor)
+if (!process.env.VERCEL) {
+  app.listen(PORT, async () => {
+    console.log(`🚀 Sarpras API Server running on http://localhost:${PORT}`);
+    await testConnection();
+  });
+}
+
+export default app;
