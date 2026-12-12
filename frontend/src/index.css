@@ -1,0 +1,247 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #f6f8fc;
+    color: #0f172a;
+    overflow-x: hidden;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+/* ───── Ambient iOS 26 Aurora Backdrop ───── */
+.ios-ambient-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.ios-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  opacity: 0.55;
+  mix-blend-mode: multiply;
+  animation: floatOrb 20s ease-in-out infinite alternate;
+}
+
+.ios-orb-1 {
+  top: -10%;
+  left: 15%;
+  width: 550px;
+  height: 550px;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.45) 0%, rgba(129, 140, 248, 0.15) 70%, transparent 100%);
+  animation-duration: 22s;
+}
+
+.ios-orb-2 {
+  top: 35%;
+  right: -5%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.35) 0%, rgba(236, 72, 153, 0.15) 70%, transparent 100%);
+  animation-duration: 26s;
+  animation-delay: -5s;
+}
+
+.ios-orb-3 {
+  bottom: -15%;
+  left: 20%;
+  width: 650px;
+  height: 650px;
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.4) 0%, rgba(56, 189, 248, 0.15) 70%, transparent 100%);
+  animation-duration: 28s;
+  animation-delay: -10s;
+}
+
+.ios-orb-4 {
+  top: 10%;
+  right: 30%;
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, rgba(244, 63, 94, 0.25) 0%, rgba(251, 146, 60, 0.1) 70%, transparent 100%);
+  animation-duration: 24s;
+  animation-delay: -15s;
+}
+
+@keyframes floatOrb {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(40px, 30px) scale(1.08);
+  }
+  100% {
+    transform: translate(-30px, -20px) scale(0.95);
+  }
+}
+
+/* ───── Ultra-Fine Liquid Glassmorphism (iOS 26 Frosted Glass) ───── */
+.ios-glass {
+  background: rgba(255, 255, 255, 0.34);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.80);
+  box-shadow: 0 14px 36px -8px rgba(79, 70, 229, 0.14), inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.92);
+}
+
+.ios-glass-card {
+  background: rgba(255, 255, 255, 0.30);
+  backdrop-filter: blur(28px) saturate(170%);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow: 
+    0 16px 40px -10px rgba(79, 70, 229, 0.16),
+    0 4px 10px -2px rgba(15, 23, 42, 0.03),
+    inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.92);
+  border-radius: 26px;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ios-glass-card:hover {
+  background: rgba(255, 255, 255, 0.40);
+  border-color: rgba(255, 255, 255, 0.92);
+  box-shadow: 
+    0 24px 48px -12px rgba(99, 102, 241, 0.22),
+    0 6px 14px -2px rgba(15, 23, 42, 0.04),
+    inset 0 1px 2px 0 rgba(255, 255, 255, 0.98);
+}
+
+/* Dark Frosted Glass (Sidebar & Modal accents) */
+.ios-glass-dark {
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(32px) saturate(210%);
+  -webkit-backdrop-filter: blur(32px) saturate(210%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 
+    0 24px 60px -15px rgba(0, 0, 0, 0.4),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Frosted Pill & Buttons */
+.ios-glass-pill {
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.30);
+  box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.45);
+  border-radius: 9999px;
+}
+
+/* Form Controls with Frosted Glass */
+.ios-glass-input {
+  background: rgba(255, 255, 255, 0.25) !important;
+  backdrop-filter: blur(16px) saturate(170%);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.30) !important;
+  box-shadow: inset 0 1px 2px 0 rgba(0, 0, 0, 0.02) !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.ios-glass-input:focus {
+  background: rgba(255, 255, 255, 0.55) !important;
+  border-color: rgba(99, 102, 241, 0.5) !important;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12), inset 0 1px 2px 0 rgba(255, 255, 255, 0.6) !important;
+}
+
+/* ───── Custom modern scrollbar ───── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.4);
+  backdrop-filter: blur(8px);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.6);
+}
+
+/* ───── Gradient Sheen Text ───── */
+.gradient-text {
+  background: linear-gradient(135deg, #3b82f6 0%, #6366f1 40%, #a855f7 80%, #ec4899 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-ios {
+  background: linear-gradient(135deg, #007aff 0%, #5856d6 50%, #af52de 100%);
+}
+
+/* ───── iOS Button Sheen ───── */
+.ios-btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.ios-btn-sheen::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.6s ease;
+}
+
+.ios-btn-sheen:hover::after {
+  left: 150%;
+}
+
+/* ───── Table Styling ───── */
+tbody tr {
+  transition: background-color 0.15s ease, backdrop-filter 0.15s ease;
+}
+
+tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.20) !important;
+  backdrop-filter: blur(12px);
+}
+
+/* ───── Print styles ───── */
+@media print {
+  .print\:hidden {
+    display: none !important;
+  }
+  .print\:block {
+    display: block !important;
+  }
+  .print\:grid {
+    display: grid !important;
+  }
+  body {
+    background: white !important;
+  }
+  .ios-ambient-bg {
+    display: none !important;
+  }
+  .ios-glass-card,
+  .rounded-2xl,
+  .rounded-3xl {
+    border-radius: 0 !important;
+    background: white !important;
+    box-shadow: none !important;
+    border: 1px solid #e2e8f0 !important;
+  }
+}
